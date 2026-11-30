@@ -84,6 +84,7 @@ class Closer
             if ($this->isDuplicate($e)) {
                 return false;
             }
+
             throw $e;
         }
 
