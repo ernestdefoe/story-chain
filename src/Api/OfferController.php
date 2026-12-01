@@ -106,6 +106,7 @@ class OfferController implements RequestHandlerInterface
                 if (self::isDuplicate($e)) {
                     return Errors::make(409, 'already_offered');
                 }
+
                 throw $e;
             }
 

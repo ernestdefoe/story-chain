@@ -38,6 +38,7 @@ class StoryLock
         }
 
         $lock = $store->lock('ernestdefoe-story-chain.story.'.$storyId, self::SECONDS);
+
         try {
             if ($wait) {
                 $lock->block(self::$wait);

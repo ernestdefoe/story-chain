@@ -81,6 +81,7 @@ class VoteController implements RequestHandlerInterface
         $vote->candidate_id = $candidate->id;
         $vote->user_id = $actor->id;
         $vote->created_at = Carbon::now();
+
         try {
             // A savepoint, so a double tap's duplicate doesn't poison the outer transaction (PostgreSQL).
             $this->db->transaction(fn () => $vote->save());
