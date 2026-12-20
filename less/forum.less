@@ -95,7 +95,7 @@
   color: var(--muted-color);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-  text-align: right;
+  text-align: end;
 
   &--near {
     color: #d97706;
@@ -139,7 +139,10 @@ html:not(#x-hi) .StoryChainPerson {
   display: block;
   aspect-ratio: 2 / 3;
   width: 100%;
-  border-radius: 3px 9px 9px 3px;
+  border-start-start-radius: 3px;
+  border-start-end-radius: 9px;
+  border-end-end-radius: 9px;
+  border-end-start-radius: 3px;
   background: linear-gradient(150deg, var(--sc-cover-2) 0%, var(--sc-cover) 62%);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 14px 26px -16px rgba(0, 0, 0, 0.55);
   color: #fff;
@@ -158,13 +161,14 @@ html:not(#x-hi) .StoryChainPerson {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
   width: 9%;
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.12) 70%, rgba(255, 255, 255, 0.18));
 }
 .StoryChainBook-face {
   position: absolute;
-  inset: 7% 8% 7% 15%;
+  inset-block: 7%;
+  inset-inline: 15% 8%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -305,7 +309,8 @@ html:not(#x-hi) .StoryChainCard-title {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 12px 12px 12px 0;
+  padding-block: 12px;
+  padding-inline: 0 12px;
 }
 .StoryChainCard-hide {
   color: var(--muted-color);
@@ -325,7 +330,8 @@ html:not(#x-hi) .StoryChainCard-title {
   }
   .StoryChainCard-actions {
     width: 100%;
-    padding: 4px 12px 12px 52px;
+    padding-block: 4px 12px;
+    padding-inline: 52px 12px;
   }
   .StoryChainCard-cta {
     flex: 1;
@@ -361,7 +367,7 @@ html:not(#x-hi) .StoryChainCard-title {
   .icon {
     color: var(--primary-color);
     font-size: 24px;
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
 }
 .StoryChainHero-lead {
@@ -446,9 +452,10 @@ html:not(#x-hi) .StoryChainActive-title {
 }
 .StoryChainActive-line {
   margin: 0 0 12px;
-  padding: 2px 0 2px 14px;
+  padding-block: 2px;
+  padding-inline: 14px 0;
   border: 0;
-  border-left: 3px solid var(--sc-accent);
+  border-inline-start: 3px solid var(--sc-accent);
 
   p {
     margin: 0 0 6px;
@@ -628,8 +635,9 @@ html:not(#x-hi) .StoryChainBack {
 
     // A drop cap on the opening line.
     &::first-letter {
-      float: left;
-      margin: 6px 10px 0 0;
+      float: inline-start;
+      margin-block: 6px 0;
+      margin-inline: 0 10px;
       color: var(--sc-accent);
       font-size: 3.6em;
       font-weight: 700;
@@ -703,7 +711,8 @@ html:not(#x-hi) .StoryChainBack {
   font-weight: 700;
 }
 .StoryChainLineCard-mod {
-  margin: 6px 0 -4px -8px;
+  margin-block: 6px -4px;
+  margin-inline: -8px 0;
 }
 
 // ── the open round ──────────────────────────────────────────────
@@ -920,7 +929,7 @@ html:not(#x-hi) .StoryChainBack {
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .StoryChainCandidate-votes {
   color: var(--text-color);
@@ -1000,7 +1009,7 @@ html:not(#x-hi) .StoryChainBack {
   gap: 8px;
   min-width: 0;
   padding: 8px 12px;
-  border-left: 4px solid ~"hsl(var(--sc-hue) 65% 50%)";
+  border-inline-start: 4px solid ~"hsl(var(--sc-hue) 65% 50%)";
   border-radius: 8px;
   background: var(--control-bg);
 }
@@ -1108,4 +1117,12 @@ html:not(#x-hi) .StoryChainCredits-person {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
+}
+
+// Right-to-left: the spine sits on the right, so its shading runs the other way, and the back arrow points the reading direction.
+.StoryChainBook-spine:dir(rtl) {
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.12) 70%, rgba(255, 255, 255, 0.18));
+}
+.StoryChainBack:dir(rtl) .fa-arrow-left {
+  transform: scaleX(-1);
 }
