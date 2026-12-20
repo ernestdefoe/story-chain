@@ -69,9 +69,8 @@ class ShowController implements RequestHandlerInterface
 
         $credits = Line::query()->toBase()->where('story_id', $story->id)->whereNull('hidden_at')->whereNotNull('user_id')
             ->groupBy('user_id')->selectRaw('user_id, count(*) as n')->get()
-            ->map(fn ($row) => [(int) $row->user_id, (int) $row->n])
-            // Most lines first, then the lowest user id.
-            ->sort(fn (array $a, array $b) => [$b[1], $a[0]] <=> [$a[1], $b[0]])->values()->all();
+            ->map(fn ($row) => [(int) $row->user_id, (int) $row->n])->all();
+        $credits = self::rankCredits($credits);
 
         $userIds[] = $story->user_id;
 
@@ -172,5 +171,18 @@ class ShowController implements RequestHandlerInterface
         }
 
         return null;
+    }
+
+    /**
+     * The story's credits, most lines first; a tie goes to the lower user id.
+     *
+     * @param  list<array{int, int}>  $credits  [user id, line count] pairs
+     * @return list<array{int, int}>
+     */
+    public static function rankCredits(array $credits): array
+    {
+        usort($credits, fn (array $a, array $b) => [$b[1], $a[0]] <=> [$a[1], $b[0]]);
+
+        return $credits;
     }
 }
