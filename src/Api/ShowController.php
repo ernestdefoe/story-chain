@@ -70,7 +70,8 @@ class ShowController implements RequestHandlerInterface
         $credits = Line::query()->toBase()->where('story_id', $story->id)->whereNull('hidden_at')->whereNotNull('user_id')
             ->groupBy('user_id')->selectRaw('user_id, count(*) as n')->get()
             ->map(fn ($row) => [(int) $row->user_id, (int) $row->n])
-            ->sortBy([[1, 'desc'], [0, 'asc']])->values()->all();
+            // Most lines first, then the lowest user id.
+            ->sort(fn (array $a, array $b) => [$b[1], $a[0]] <=> [$a[1], $b[0]])->values()->all();
 
         $userIds[] = $story->user_id;
 
