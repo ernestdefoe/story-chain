@@ -28,6 +28,7 @@ use ErnestDefoe\StoryChain\Gdpr\StoryChainData;
 use ErnestDefoe\StoryChain\Http\PageContent;
 use ErnestDefoe\StoryChain\Notification\LineWonBlueprint;
 use ErnestDefoe\StoryChain\Notification\RoundBlueprint;
+use ErnestDefoe\StoryChain\Pictures;
 use ErnestDefoe\StoryChain\Refusal;
 use Flarum\Api\Resource\ForumResource;
 use Flarum\Extend;
@@ -94,6 +95,8 @@ return [
         ->listen(Deleting::class, fn (Deleting $event) => Forget::user($event->user, false)),
 
     (new Extend\Conditional())
+        // Members' pictures follow the Gravatar extension's settings.
+        ->whenExtensionEnabled('ianm-gravatar', fn () => [new Pictures()])
         ->whenExtensionEnabled('flarum-gdpr', fn () => [
             (new UserData())->addType(StoryChainData::class),
         ]),

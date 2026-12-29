@@ -53,14 +53,16 @@
                 "color": "#fff"
             },
             "optional-dependencies": [
-                "flarum/gdpr"
+                "flarum/gdpr",
+                "ianm/gravatar"
             ]
         }
     },
     "require-dev": {
         "flarum/gdpr": "^2.0",
         "flarum/phpstan": "^2.0",
-        "flarum/testing": "^2.0"
+        "flarum/testing": "^2.0",
+        "ianm/gravatar": "^2.0"
     },
     "scripts": {
         "test": [
@@ -83,5 +85,8 @@
         "sort-packages": true
     },
     "minimum-stability": "beta",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "suggest": {
+        "ianm/gravatar": "Writers show the same Gravatar pictures as on the rest of the forum."
+    }
 }

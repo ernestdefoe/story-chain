@@ -8,7 +8,7 @@ use Flarum\User\User;
 /** Stories and people as the browser sees them: plain arrays, ids for people, never a model. */
 class Presenter
 {
-    public function __construct(private readonly SlugManager $slugs)
+    public function __construct(private readonly SlugManager $slugs, private readonly Pictures $pictures)
     {
     }
 
@@ -58,7 +58,7 @@ class Presenter
             'username' => $user->username,
             'displayName' => $user->display_name,
             'slug' => $slugger->toSlug($user),
-            'avatarUrl' => $user->avatar_url,
+            'avatarUrl' => $this->pictures->of($user),
         ])->values()->all();
     }
 }
